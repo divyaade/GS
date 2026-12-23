@@ -26,7 +26,9 @@ runs:
     # passing -vga none.  Without it the kernel only registers a CGA
     # text console and VT ioctls (TIOCSLCKTRMIOS, TIOCSWINSZ) fail,
     # which breaks the zdtm/static/vt test on restore.
-    run: limactl start --plain --name=default --cpus=4 --memory=12 --set '.video.display = "vnc"' template://${{ inputs.template }}
+    env:
+      TEMPLATE: ${{ inputs.template }}
+    run: limactl start --plain --name=default --cpus=4 --memory=12 --set '.video.display = "vnc"' template://$TEMPLATE
   - name: Copy source into VM
     shell: bash
     run: |
